@@ -1,7 +1,7 @@
 /**
  * @file position.cpp
  * @brief Chess position representation
- * 
+ *
  * @license GPLv3 (see LICENSE file)
  */
 
@@ -98,7 +98,7 @@ void Position::set(const std::string& fen) {
 
     char token;
     Square sq = A8;
-    Bitboard sqBB;
+    Bitboard sq_bb;
     Piece p;
     PieceType pt;
     Color pc;
@@ -113,14 +113,14 @@ void Position::set(const std::string& fen) {
         else if (token == '/')
             sq -= Square(FILE_NUM * 2);
         else {
-            sqBB = maskSquare(sq);
-            p = charToPiece(token);
-            pt = pieceType(p);
-            pc = pieceColor(p);
+            sq_bb = mask_square(sq);
+            p = char_to_piece(token);
+            pt = piece_type(p);
+            pc = piece_color(p);
 
             if (p != NO_PIECE && pt != NO_PIECE_TYPE && pc != NO_COLOR) {
-                this->byTypeBB[pt] |= sqBB;
-                this->byColorBB[pc] |= sqBB;
+                this->byTypeBB[pt] |= sq_bb;
+                this->byColorBB[pc] |= sq_bb;
                 this->pieces[sq] = p;
             }
 
@@ -130,7 +130,7 @@ void Position::set(const std::string& fen) {
 }
 
 void Position::print() {
-    int sqidx = 0;
+    int sq_idx = 0;
     char sq = ' ';
     Piece piece;
 
@@ -139,8 +139,8 @@ void Position::print() {
     for (int rank = 8 - 1; rank >= 0; rank--) {
         for (int file = 0; file < 8; file++) {
 
-            sqidx = file + rank * 8;
-            piece = this->pieces[sqidx];
+            sq_idx = file + rank * 8;
+            piece = this->pieces[sq_idx];
             //			std::cout << piece << std::endl;
 
             switch (piece) {

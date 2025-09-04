@@ -187,10 +187,10 @@ ENABLE_FULL_OPERATORS_ON(Square)
 #undef ENABLE_FULL_OPERATORS_ON
 #undef ENABLE_BASE_OPERATORS_ON
 
-inline Color pieceColor(Piece p) {
+inline Color piece_color(Piece p) {
     return Color(int(p) / PIECE_TYPE_NUM);
 }
-inline PieceType pieceType(Piece p) {
+inline PieceType piece_type(Piece p) {
     return PieceType(int(p) < PIECE_TYPE_NUM * 2 ? int(p) % PIECE_TYPE_NUM : NO_PIECE_TYPE);
 }
 

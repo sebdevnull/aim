@@ -15,26 +15,24 @@ namespace aim::bitboards {
 
 using Bitboard = uint64_t;
 
-// void init();
+Bitboard mask_rank(types::Rank);
+Bitboard mask_file(types::File);
+Bitboard clear_rank(types::Rank);
+Bitboard clear_file(types::File);
+Bitboard mask_square(types::Square);
+Bitboard clear_square(types::Square);
 
-const Bitboard maskRank(types::Rank);
-const Bitboard maskFile(types::File);
-const Bitboard clearRank(types::Rank);
-const Bitboard clearFile(types::File);
-const Bitboard maskSquare(types::Square);
-const Bitboard clearSquare(types::Square);
-
-inline const Bitboard emptyBB() {
+constexpr Bitboard empty_bb() {
     Bitboard b = 0;
     return b;
 }
 
-inline const Bitboard fullBB() {
+constexpr Bitboard full_bb() {
     Bitboard b = 0;
     return ~b;
 }
 
-types::Square MSB(Bitboard);
-types::Square LSB(Bitboard);
+types::Square msb(Bitboard);
+types::Square lsb(Bitboard);
 
 } // namespace aim::bitboards

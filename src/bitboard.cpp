@@ -34,28 +34,28 @@ template <std::size_t... I> consteval auto make_square_bb(std::index_sequence<I.
 inline constexpr auto kSquareBB = make_square_bb(std::make_index_sequence<SQUARE_NUM>{});
 } // namespace
 
-const Bitboard maskRank(Rank r) {
-    return r >= RANK_1 && r <= RANK_8 ? kRankBB[r] : emptyBB();
+Bitboard mask_rank(Rank r) {
+    return r >= RANK_1 && r <= RANK_8 ? kRankBB[r] : empty_bb();
 }
 
-const Bitboard maskFile(File f) {
-    return f >= FILE_A && f <= FILE_H ? kFileBB[f] : emptyBB();
+Bitboard mask_file(File f) {
+    return f >= FILE_A && f <= FILE_H ? kFileBB[f] : empty_bb();
 }
 
-const Bitboard clearRank(Rank r) {
-    return r >= RANK_1 && r <= RANK_8 ? ~kRankBB[r] : fullBB();
+Bitboard clear_rank(Rank r) {
+    return r >= RANK_1 && r <= RANK_8 ? ~kRankBB[r] : full_bb();
 }
 
-const Bitboard clearFile(File f) {
-    return f >= FILE_A && f <= FILE_H ? ~kFileBB[f] : fullBB();
+Bitboard clear_file(File f) {
+    return f >= FILE_A && f <= FILE_H ? ~kFileBB[f] : full_bb();
 }
 
-const Bitboard maskSquare(Square sq) {
-    return sq >= A1 && sq <= H8 ? kSquareBB[sq] : emptyBB();
+Bitboard mask_square(Square sq) {
+    return sq >= A1 && sq <= H8 ? kSquareBB[sq] : empty_bb();
 }
 
-const Bitboard clearSquare(Square sq) {
-    return sq >= A1 && sq <= H8 ? ~kSquareBB[sq] : fullBB();
+Bitboard clear_square(Square sq) {
+    return sq >= A1 && sq <= H8 ? ~kSquareBB[sq] : full_bb();
 }
 
 } // namespace aim::bitboards

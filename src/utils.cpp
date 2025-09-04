@@ -15,7 +15,7 @@ using namespace types;
 using namespace bitboards;
 
 // According to SEN notation
-Piece charToPiece(char p) {
+Piece char_to_piece(char p) {
     switch (p) {
     case 'P':
         return W_PAWN;
@@ -46,7 +46,7 @@ Piece charToPiece(char p) {
     }
 }
 
-void printBB(Bitboard b) {
+void print_bb(Bitboard b) {
     int sq = 0;
     Bitboard base = 1;
 

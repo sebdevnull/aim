@@ -41,25 +41,25 @@ public:
         move = ((flags & 0xf) << 12) | ((to & 0x3f) << 6) | (from & 0x3f);
     }
 
-    types::Square getFrom() { return types::Square(move & 0x3f); }
-    types::Square getTo() { return types::Square(move & (0x3f << 6)); }
-    unsigned int getFlags() { return move & (0xf << 12); }
+    types::Square get_from() { return types::Square(move & 0x3f); }
+    types::Square get_to() { return types::Square(move & (0x3f << 6)); }
+    unsigned int get_flags() { return move & (0xf << 12); }
 
-    void setFrom(types::Square from) {
+    void set_from(types::Square from) {
         move &= ~0x3f;
         move |= from & 0x3f;
     }
-    void setTo(types::Square to) {
+    void set_to(types::Square to) {
         move &= ~(0x3f << 6);
         move |= to & (0x3f << 6);
     }
-    void setFlags(unsigned int flags) {
+    void set_flags(unsigned int flags) {
         move &= ~(0xf << 12);
         move |= flags & (0xf << 12);
     }
 
-    bool isCapture() { return (move & CAPTURE_FLAG) != 0; }
-    bool isPromotion() { return (move & PROMOTION_FLAG) != 0; }
+    bool is_capture() { return (move & CAPTURE_FLAG) != 0; }
+    bool is_promotion() { return (move & PROMOTION_FLAG) != 0; }
 };
 
 } // namespace aim::move

@@ -20,10 +20,10 @@ class LookupTable {
 public:
     LookupTable();
 
-    bitboards::Bitboard maskFile(int file) { return _mask_file[file]; }
-    bitboards::Bitboard maskRank(int rank) { return _mask_rank[rank]; }
-    bitboards::Bitboard clearFile(int file) { return _clear_file[file]; }
-    bitboards::Bitboard clearRank(int rank) { return _clear_rank[rank]; }
+    bitboards::Bitboard mask_file(int file) { return _mask_file[file]; }
+    bitboards::Bitboard mask_rank(int rank) { return _mask_rank[rank]; }
+    bitboards::Bitboard clear_file(int file) { return _clear_file[file]; }
+    bitboards::Bitboard clear_rank(int rank) { return _clear_rank[rank]; }
 
 private:
     void init();

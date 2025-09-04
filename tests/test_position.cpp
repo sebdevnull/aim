@@ -18,23 +18,23 @@ using namespace aim::types;
 TEST(PositionTest, InitializeEmptyPosition) {
     Position p;
 
-    EXPECT_EQ(p.getAllPieces(), 0);
-    EXPECT_EQ(p.getPieceSet(PAWN), 0);
-    EXPECT_EQ(p.getPieceSet(KNIGHT), 0);
-    EXPECT_EQ(p.getPieceSet(BISHOP), 0);
-    EXPECT_EQ(p.getPieceSet(ROOK), 0);
-    EXPECT_EQ(p.getPieceSet(QUEEN), 0);
-    EXPECT_EQ(p.getPieceSet(KING), 0);
+    EXPECT_EQ(p.get_all_pieces(), 0);
+    EXPECT_EQ(p.get_piece_set(PAWN), 0);
+    EXPECT_EQ(p.get_piece_set(KNIGHT), 0);
+    EXPECT_EQ(p.get_piece_set(BISHOP), 0);
+    EXPECT_EQ(p.get_piece_set(ROOK), 0);
+    EXPECT_EQ(p.get_piece_set(QUEEN), 0);
+    EXPECT_EQ(p.get_piece_set(KING), 0);
 
     for (Square sq = A1; sq <= H8; sq++) {
-        EXPECT_EQ(p.getPieceAt(sq), NO_PIECE) << "Square: " << sq;
+        EXPECT_EQ(p.get_piece_at(sq), NO_PIECE) << "Square: " << sq;
     }
 }
 
 TEST(PositionTest, SetWithFEN) {
     Position p;
 
-    p.set(aim::uci::startingFEN);
+    p.set(aim::uci::kStartingFEN);
 
     Bitboard all = 0xFFFF00000000FFFF;
     Bitboard pawn = 0xFF00000000FF00;
@@ -44,34 +44,34 @@ TEST(PositionTest, SetWithFEN) {
     Bitboard queen = 0x0800000000000008;
     Bitboard king = 0x1000000000000010;
 
-    EXPECT_EQ(p.getAllPieces(), all);
-    EXPECT_EQ(p.getPieceSet(PAWN), pawn);
-    EXPECT_EQ(p.getPieceSet(KNIGHT), knight);
-    EXPECT_EQ(p.getPieceSet(BISHOP), bishop);
-    EXPECT_EQ(p.getPieceSet(ROOK), rook);
-    EXPECT_EQ(p.getPieceSet(QUEEN), queen);
-    EXPECT_EQ(p.getPieceSet(KING), king);
+    EXPECT_EQ(p.get_all_pieces(), all);
+    EXPECT_EQ(p.get_piece_set(PAWN), pawn);
+    EXPECT_EQ(p.get_piece_set(KNIGHT), knight);
+    EXPECT_EQ(p.get_piece_set(BISHOP), bishop);
+    EXPECT_EQ(p.get_piece_set(ROOK), rook);
+    EXPECT_EQ(p.get_piece_set(QUEEN), queen);
+    EXPECT_EQ(p.get_piece_set(KING), king);
 
     // Assert each square
     for (Square sq = A1; sq <= H8; sq++) {
         switch (sq) {
         case A1:
         case H1:
-            EXPECT_EQ(p.getPieceAt(sq), W_ROOK);
+            EXPECT_EQ(p.get_piece_at(sq), W_ROOK);
             break;
         case B1:
         case G1:
-            EXPECT_EQ(p.getPieceAt(sq), W_KNIGHT);
+            EXPECT_EQ(p.get_piece_at(sq), W_KNIGHT);
             break;
         case C1:
         case F1:
-            EXPECT_EQ(p.getPieceAt(sq), W_BISHOP);
+            EXPECT_EQ(p.get_piece_at(sq), W_BISHOP);
             break;
         case D1:
-            EXPECT_EQ(p.getPieceAt(sq), W_QUEEN);
+            EXPECT_EQ(p.get_piece_at(sq), W_QUEEN);
             break;
         case E1:
-            EXPECT_EQ(p.getPieceAt(sq), W_KING);
+            EXPECT_EQ(p.get_piece_at(sq), W_KING);
             break;
         case A2:
         case B2:
@@ -81,26 +81,26 @@ TEST(PositionTest, SetWithFEN) {
         case F2:
         case G2:
         case H2:
-            EXPECT_EQ(p.getPieceAt(sq), W_PAWN);
+            EXPECT_EQ(p.get_piece_at(sq), W_PAWN);
             break;
 
         case A8:
         case H8:
-            EXPECT_EQ(p.getPieceAt(sq), B_ROOK);
+            EXPECT_EQ(p.get_piece_at(sq), B_ROOK);
             break;
         case B8:
         case G8:
-            EXPECT_EQ(p.getPieceAt(sq), B_KNIGHT);
+            EXPECT_EQ(p.get_piece_at(sq), B_KNIGHT);
             break;
         case C8:
         case F8:
-            EXPECT_EQ(p.getPieceAt(sq), B_BISHOP);
+            EXPECT_EQ(p.get_piece_at(sq), B_BISHOP);
             break;
         case D8:
-            EXPECT_EQ(p.getPieceAt(sq), B_QUEEN);
+            EXPECT_EQ(p.get_piece_at(sq), B_QUEEN);
             break;
         case E8:
-            EXPECT_EQ(p.getPieceAt(sq), B_KING);
+            EXPECT_EQ(p.get_piece_at(sq), B_KING);
             break;
         case A7:
         case B7:
@@ -110,11 +110,11 @@ TEST(PositionTest, SetWithFEN) {
         case F7:
         case G7:
         case H7:
-            EXPECT_EQ(p.getPieceAt(sq), B_PAWN);
+            EXPECT_EQ(p.get_piece_at(sq), B_PAWN);
             break;
 
         default:
-            EXPECT_EQ(p.getPieceAt(sq), NO_PIECE);
+            EXPECT_EQ(p.get_piece_at(sq), NO_PIECE);
         }
     }
 }

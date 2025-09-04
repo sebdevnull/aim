@@ -12,9 +12,9 @@
 
 namespace aim::utils {
 
-types::Piece charToPiece(char p);
-char pieceToChar(types::Piece p);
+types::Piece char_to_piece(char p);
+char piece_to_char(types::Piece p);
 
-void printBB(bitboards::Bitboard b);
+void print_bb(bitboards::Bitboard b);
 
 } // namespace aim::utils

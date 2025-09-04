@@ -28,17 +28,19 @@ public:
 
     //		PieceType getPieceAtIndex(int idx);
 
-    bitboards::Bitboard getAllPieces() { return byColorBB[types::WHITE] | byColorBB[types::BLACK]; }
-    bitboards::Bitboard getColorSet(types::Color c) {
+    bitboards::Bitboard get_all_pieces() {
+        return byColorBB[types::WHITE] | byColorBB[types::BLACK];
+    }
+    bitboards::Bitboard get_color_set(types::Color c) {
         return byColorBB[types::WHITE];
     } // TODO: boundaries
-    bitboards::Bitboard getPieceSet(types::PieceType pt) {
+    bitboards::Bitboard get_piece_set(types::PieceType pt) {
         return byTypeBB[pt];
     } // TODO: boundaries
-    bitboards::Bitboard getPieceSet(types::Piece p) {
+    bitboards::Bitboard get_piece_set(types::Piece p) {
         return byColorBB[p / 6] & byTypeBB[p % 6];
     } // TODO: boundaries
-    types::Piece getPieceAt(types::Square sq) { return pieces[sq]; } // TODO: boundaries
+    types::Piece get_piece_at(types::Square sq) { return pieces[sq]; } // TODO: boundaries
 
     //		Bitboard getPieceSet(PieceType pt) { return pieceBB[pieceCode(pt)] &
     // pieceBB[colorCode(pt)]; } 		Bitboard getWhitePawns() { return pieceBB[nPawn] &
