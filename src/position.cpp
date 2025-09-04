@@ -1,13 +1,27 @@
-#include <sstream>
-#include <algorithm>
-#include <iostream>
-#include <cstring>	// for memset
+/**
+ * @file position.cpp
+ * @brief Chess position representation
+ * 
+ * @license GPLv3 (see LICENSE file)
+ */
 
 #include "position.h"
+
+#include <algorithm>
+#include <cstring> // for memset
+#include <iostream>
+#include <sstream>
+
 #include "utils.h"
 
+namespace aim::position {
+
+using namespace aim::types;
+using namespace aim::bitboards;
+using namespace aim::utils;
+
 Position::Position() {
-	this->reset();
+    this->reset();
 }
 
 /*
@@ -80,118 +94,116 @@ Black.  It is incremented by one immediately after each move by Black.
 
 void Position::set(const std::string& fen) {
 
-	this->reset();
-	
-	char token;			
-	Square sq = A8;
-	Bitboard sqBB;
-	Piece p;
-	PieceType pt;
-	Color pc;
-			
-	std::istringstream iss(fen);
-	iss >> std::noskipws;													
-	
-	// 1 - Piece placement data
-	while ((iss >> token) && !isspace(token)) 
-	{
-		if (isdigit(token))
-			sq += Square(token - '0');
-		else if (token =='/')
-			sq -= Square(FILE_NUM*2);
-		else 
-		{
-			sqBB = Bitboards::maskSquare(sq);		
-			p = Utils::charToPiece(token);
-			pt = pieceType(p);
-			pc = pieceColor(p);
-			
-			if (p != NO_PIECE && pt != NO_PIECE_TYPE && pc != NO_COLOR)
-			{
-				this->byTypeBB[pt] |= sqBB;
-				this->byColorBB[pc] |= sqBB;
-				this->pieces[sq] = p;
-			}
-			
-			sq++;
-		}
-				
-	} 		
+    this->reset();
+
+    char token;
+    Square sq = A8;
+    Bitboard sqBB;
+    Piece p;
+    PieceType pt;
+    Color pc;
+
+    std::istringstream iss(fen);
+    iss >> std::noskipws;
+
+    // 1 - Piece placement data
+    while ((iss >> token) && !isspace(token)) {
+        if (isdigit(token))
+            sq += Square(token - '0');
+        else if (token == '/')
+            sq -= Square(FILE_NUM * 2);
+        else {
+            sqBB = maskSquare(sq);
+            p = charToPiece(token);
+            pt = pieceType(p);
+            pc = pieceColor(p);
+
+            if (p != NO_PIECE && pt != NO_PIECE_TYPE && pc != NO_COLOR) {
+                this->byTypeBB[pt] |= sqBB;
+                this->byColorBB[pc] |= sqBB;
+                this->pieces[sq] = p;
+            }
+
+            sq++;
+        }
+    }
 }
 
 void Position::print() {
-	int sqidx = 0;
-	char sq = ' ';
-	Piece piece;
+    int sqidx = 0;
+    char sq = ' ';
+    Piece piece;
 
-	std::cout << " -------------------------------" << std::endl;
+    std::cout << " -------------------------------" << std::endl;
 
-	for (int rank = 8 - 1; rank >= 0; rank--) {
-		for (int file = 0; file < 8; file++) {
+    for (int rank = 8 - 1; rank >= 0; rank--) {
+        for (int file = 0; file < 8; file++) {
 
-			sqidx = file + rank*8;		
-			piece = this->pieces[sqidx];
-//			std::cout << piece << std::endl;
-			
-				switch(piece) {
-					case W_PAWN:
-						sq = 'P';
-						break;
-					case B_PAWN:
-						sq = 'p';
-						break;
-					case W_KNIGHT:
-						sq = 'N';
-						break;
-					case B_KNIGHT:
-						sq = 'n';
-						break;
-					case W_BISHOP:
-						sq = 'B';
-						break;
-					case B_BISHOP:
-						sq = 'b';
-						break;
-					case W_ROOK:
-						sq = 'R';
-						break;
-					case B_ROOK:
-						sq = 'r';
-						break;
-					case W_QUEEN:
-						sq = 'Q';
-						break;
-					case B_QUEEN:
-						sq = 'q';
-						break;
-					case W_KING:
-						sq = 'K';
-						break;
-					case B_KING:
-						sq = 'k';
-						break;
-					default:
-						sq = ' ';
-						break;
-				}
-				
-			std::cout << "| " << sq << " ";
-		}
-		
-		std::cout << "|" << std::endl;
-		std::cout << " -------------------------------" << std::endl;
-	}
-	std::cout << std::endl;
+            sqidx = file + rank * 8;
+            piece = this->pieces[sqidx];
+            //			std::cout << piece << std::endl;
+
+            switch (piece) {
+            case W_PAWN:
+                sq = 'P';
+                break;
+            case B_PAWN:
+                sq = 'p';
+                break;
+            case W_KNIGHT:
+                sq = 'N';
+                break;
+            case B_KNIGHT:
+                sq = 'n';
+                break;
+            case W_BISHOP:
+                sq = 'B';
+                break;
+            case B_BISHOP:
+                sq = 'b';
+                break;
+            case W_ROOK:
+                sq = 'R';
+                break;
+            case B_ROOK:
+                sq = 'r';
+                break;
+            case W_QUEEN:
+                sq = 'Q';
+                break;
+            case B_QUEEN:
+                sq = 'q';
+                break;
+            case W_KING:
+                sq = 'K';
+                break;
+            case B_KING:
+                sq = 'k';
+                break;
+            default:
+                sq = ' ';
+                break;
+            }
+
+            std::cout << "| " << sq << " ";
+        }
+
+        std::cout << "|" << std::endl;
+        std::cout << " -------------------------------" << std::endl;
+    }
+    std::cout << std::endl;
 }
 
 void Position::reset() {
-	//std::fill(this->byTypeBB, this->byTypeBB + sizeof(this->byTypeBB), 0);
-	//std::fill(this->byColorBB, this->byColorBB + sizeof(this->byColorBB), 0);
-	//std::fill(this->pieces, this->pieces + sizeof(pieces), NO_PIECE);
-	
-	std::memset(this->byTypeBB, 0, sizeof(this->byTypeBB));
-	std::memset(this->byColorBB, 0, sizeof(this->byColorBB));
-	//std::memset(this->pieces, NO_PIECE, sizeof(this->pieces));	
-	
-	std::fill_n(this->pieces, SQUARE_NUM, NO_PIECE);
+    // std::fill(this->byTypeBB, this->byTypeBB + sizeof(this->byTypeBB), 0);
+    // std::fill(this->byColorBB, this->byColorBB + sizeof(this->byColorBB), 0);
+    // std::fill(this->pieces, this->pieces + sizeof(pieces), NO_PIECE);
+
+    std::memset(this->byTypeBB, 0, sizeof(this->byTypeBB));
+    std::memset(this->byColorBB, 0, sizeof(this->byColorBB));
+    // std::memset(this->pieces, NO_PIECE, sizeof(this->pieces));
+
+    std::fill_n(this->pieces, SQUARE_NUM, NO_PIECE);
 }
+
+} // namespace aim::position

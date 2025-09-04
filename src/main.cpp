@@ -1,50 +1,52 @@
-#include <cstdlib>
+/**
+ * @file main.cpp
+ * @brief Main entry point
+ *
+ * @license GPLv3 (see LICENSE file)
+ */
 
-#include <string>
+#include <cstdlib>
 #include <sstream>
+#include <string>
 
 #include "cli.h"
-#include "utils.h"
-#include "types.h"
 #include "position.h"
+#include "types.h"
 #include "uci.h"
+#include "utils.h"
 
-enum Turn
-{
-	human,
-	computer
-};
+using namespace aim;
 
+enum Turn { human, computer };
 
-int main()
-{
-	Color human_color = WHITE;
-	Color computer_color = static_cast<Color>(!human_color);
-	Turn turn = human_color == WHITE ? human : computer;
-	
-	Bitboards::init();
-	
-	//CBoard board;
-	//CLI cli(&board);
-	
-	/*
-	while (1) {
-		if (turn == human) {
-		}
-		else {
-		}
-	}
-	*/
-	
-	//cli.update(white);
-	
-	/*
-	Position pos;
-	pos.set(UCI::startingFEN);
-	pos.print();
-	pos.set("rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1");
-	pos.print();
-	*/
-										
-	return EXIT_SUCCESS;
+int main() {
+    types::Color human_color = types::WHITE;
+    types::Color computer_color = static_cast<types::Color>(!human_color);
+    Turn turn = human_color == types::WHITE ? human : computer;
+
+    // Bitboards::init();
+
+    // CBoard board;
+    // CLI cli(&board);
+
+    /*
+    while (1) {
+        if (turn == human) {
+        }
+        else {
+        }
+    }
+    */
+
+    // cli.update(white);
+
+    
+    position::Position pos;
+    pos.set(uci::startingFEN);
+    pos.print();
+    pos.set("rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1");
+    pos.print();
+    
+
+    return EXIT_SUCCESS;
 }
