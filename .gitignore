@@ -1,6 +1,5 @@
-src/.c4droid
-bin/*
-obj/*
-aim.cbp
-aim.layout
-aim.depend
+.vscode/.*
+bin/
+build/
+lib/
+*.old
