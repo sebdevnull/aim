@@ -18,31 +18,31 @@ using namespace bitboards;
 Piece char_to_piece(char p) {
     switch (p) {
     case 'P':
-        return W_PAWN;
+        return Piece::W_PAWN;
     case 'N':
-        return W_KNIGHT;
+        return Piece::W_KNIGHT;
     case 'B':
-        return W_BISHOP;
+        return Piece::W_BISHOP;
     case 'R':
-        return W_ROOK;
+        return Piece::W_ROOK;
     case 'Q':
-        return W_QUEEN;
+        return Piece::W_QUEEN;
     case 'K':
-        return W_KING;
+        return Piece::W_KING;
     case 'p':
-        return B_PAWN;
+        return Piece::B_PAWN;
     case 'n':
-        return B_KNIGHT;
+        return Piece::B_KNIGHT;
     case 'b':
-        return B_BISHOP;
+        return Piece::B_BISHOP;
     case 'r':
-        return B_ROOK;
+        return Piece::B_ROOK;
     case 'q':
-        return B_QUEEN;
+        return Piece::B_QUEEN;
     case 'k':
-        return B_KING;
+        return Piece::B_KING;
     default:
-        return NO_PIECE;
+        return Piece::NO_PIECE;
     }
 }
 
@@ -53,13 +53,13 @@ void print_bb(Bitboard b) {
     for (int rank = 8 - 1; rank >= 0; rank--) {
         for (int file = 0; file < 8; file++) {
 
-            sq = (base << (file + rank * 8)) & b ? 1 : 0;
+            sq = ((base << (file + rank * 8)) & b) > 0 ? 1 : 0;
 
             std::cout << sq << " ";
         }
 
-        std::cout << std::endl;
+        std::cout << "\n";
     }
-    std::cout << std::endl;
+    std::cout << "\n";
 }
 } // namespace aim::utils

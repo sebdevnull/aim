@@ -7,6 +7,8 @@
 
 #pragma once
 
+#include <array>
+#include <cstddef>
 #include <string>
 
 #include "bitboard.h"
@@ -15,32 +17,30 @@
 namespace aim::position {
 
 class Position {
-    bitboards::Bitboard byTypeBB[types::PIECE_TYPE_NUM];
-    bitboards::Bitboard byColorBB[types::COLOR_NUM];
-    types::Piece pieces[types::SQUARE_NUM]; // more mem but easier to find what piece is in given sq
-
 public:
-    Position();
-
+    Position() { reset(); }
+    
     void set(const std::string& fen);
 
     void print(); // for debugging purposes
 
     //		PieceType getPieceAtIndex(int idx);
 
+    // TODO: boundaries
     bitboards::Bitboard get_all_pieces() {
-        return byColorBB[types::WHITE] | byColorBB[types::BLACK];
+        return byColorBB.at(static_cast<size_t>(types::Color::WHITE)) |
+               byColorBB.at(static_cast<size_t>(types::Color::BLACK));
     }
     bitboards::Bitboard get_color_set(types::Color c) {
-        return byColorBB[types::WHITE];
-    } // TODO: boundaries
+        return byColorBB.at(static_cast<size_t>(c));
+    }
     bitboards::Bitboard get_piece_set(types::PieceType pt) {
-        return byTypeBB[pt];
-    } // TODO: boundaries
+        return byTypeBB.at(static_cast<size_t>(pt));
+    }
     bitboards::Bitboard get_piece_set(types::Piece p) {
-        return byColorBB[p / 6] & byTypeBB[p % 6];
-    } // TODO: boundaries
-    types::Piece get_piece_at(types::Square sq) { return pieces[sq]; } // TODO: boundaries
+        return byColorBB.at(static_cast<size_t>(p / 6)) & byTypeBB.at(static_cast<size_t>(p) % 6);
+    }
+    types::Piece get_piece_at(types::Square sq) { return pieces.at(static_cast<size_t>(sq)); }
 
     //		Bitboard getPieceSet(PieceType pt) { return pieceBB[pieceCode(pt)] &
     // pieceBB[colorCode(pt)]; } 		Bitboard getWhitePawns() { return pieceBB[nPawn] &
@@ -48,6 +48,11 @@ public:
     // pieceBB[ct]; }
 
 private:
+    std::array<bitboards::Bitboard, types::kPieceTypeCount> byTypeBB{};
+    std::array<bitboards::Bitboard, types::kColorCount> byColorBB{};
+    std::array<types::Piece, types::kSquareCount>
+        pieces{}; // more mem but easier to find what piece is in given sq
+
     void reset();
     //   	enumPiece pieceCode(PieceType);
     //   	enumPiece colorCode(PieceType);

@@ -7,11 +7,10 @@
 
 #include "position.h"
 
-#include <algorithm>
-#include <cstring> // for memset
 #include <iostream>
 #include <sstream>
 
+#include "types.h"
 #include "utils.h"
 
 namespace aim::position {
@@ -19,10 +18,6 @@ namespace aim::position {
 using namespace aim::types;
 using namespace aim::bitboards;
 using namespace aim::utils;
-
-Position::Position() {
-    this->reset();
-}
 
 /*
 
@@ -93,35 +88,35 @@ Black.  It is incremented by one immediately after each move by Black.
 */
 
 void Position::set(const std::string& fen) {
+    reset();
 
-    this->reset();
-
-    char token;
-    Square sq = A8;
-    Bitboard sq_bb;
-    Piece p;
-    PieceType pt;
-    Color pc;
+    char token{};
+    Square sq = Square::A8;
+    Bitboard sq_bb{};
+    Piece p{};
+    PieceType pt{};
+    Color pc{};
 
     std::istringstream iss(fen);
     iss >> std::noskipws;
 
+    // TODO: check boundaries for enum arithmetic
     // 1 - Piece placement data
-    while ((iss >> token) && !isspace(token)) {
-        if (isdigit(token))
+    while ((iss >> token) && isspace(token) == 0) {
+        if (isdigit(token) != 0) {
             sq += Square(token - '0');
-        else if (token == '/')
-            sq -= Square(FILE_NUM * 2);
-        else {
+        } else if (token == '/') {
+            sq -= Square(kFileCount * 2);
+        } else {
             sq_bb = mask_square(sq);
             p = char_to_piece(token);
             pt = piece_type(p);
             pc = piece_color(p);
 
-            if (p != NO_PIECE && pt != NO_PIECE_TYPE && pc != NO_COLOR) {
-                this->byTypeBB[pt] |= sq_bb;
-                this->byColorBB[pc] |= sq_bb;
-                this->pieces[sq] = p;
+            if (p != Piece::NO_PIECE && pt != PieceType::NO_PIECE_TYPE && pc != Color::NO_COLOR) {
+                byTypeBB.at(static_cast<size_t>(pt)) |= sq_bb;
+                byColorBB.at(static_cast<size_t>(pc)) |= sq_bb;
+                pieces.at(static_cast<size_t>(sq)) = p;
             }
 
             sq++;
@@ -130,54 +125,54 @@ void Position::set(const std::string& fen) {
 }
 
 void Position::print() {
-    int sq_idx = 0;
+    size_t sq_idx = 0;
     char sq = ' ';
-    Piece piece;
+    Piece piece{};
 
-    std::cout << " -------------------------------" << std::endl;
+    std::cout << " -------------------------------" << "\n";
 
     for (int rank = 8 - 1; rank >= 0; rank--) {
         for (int file = 0; file < 8; file++) {
 
             sq_idx = file + rank * 8;
-            piece = this->pieces[sq_idx];
+            piece = pieces.at(sq_idx);
             //			std::cout << piece << std::endl;
 
             switch (piece) {
-            case W_PAWN:
+            case Piece::W_PAWN:
                 sq = 'P';
                 break;
-            case B_PAWN:
+            case Piece::B_PAWN:
                 sq = 'p';
                 break;
-            case W_KNIGHT:
+            case Piece::W_KNIGHT:
                 sq = 'N';
                 break;
-            case B_KNIGHT:
+            case Piece::B_KNIGHT:
                 sq = 'n';
                 break;
-            case W_BISHOP:
+            case Piece::W_BISHOP:
                 sq = 'B';
                 break;
-            case B_BISHOP:
+            case Piece::B_BISHOP:
                 sq = 'b';
                 break;
-            case W_ROOK:
+            case Piece::W_ROOK:
                 sq = 'R';
                 break;
-            case B_ROOK:
+            case Piece::B_ROOK:
                 sq = 'r';
                 break;
-            case W_QUEEN:
+            case Piece::W_QUEEN:
                 sq = 'Q';
                 break;
-            case B_QUEEN:
+            case Piece::B_QUEEN:
                 sq = 'q';
                 break;
-            case W_KING:
+            case Piece::W_KING:
                 sq = 'K';
                 break;
-            case B_KING:
+            case Piece::B_KING:
                 sq = 'k';
                 break;
             default:
@@ -188,22 +183,16 @@ void Position::print() {
             std::cout << "| " << sq << " ";
         }
 
-        std::cout << "|" << std::endl;
-        std::cout << " -------------------------------" << std::endl;
+        std::cout << "|" << "\n";
+        std::cout << " -------------------------------" << "\n";
     }
-    std::cout << std::endl;
+    std::cout << "\n";
 }
 
 void Position::reset() {
-    // std::fill(this->byTypeBB, this->byTypeBB + sizeof(this->byTypeBB), 0);
-    // std::fill(this->byColorBB, this->byColorBB + sizeof(this->byColorBB), 0);
-    // std::fill(this->pieces, this->pieces + sizeof(pieces), NO_PIECE);
-
-    std::memset(this->byTypeBB, 0, sizeof(this->byTypeBB));
-    std::memset(this->byColorBB, 0, sizeof(this->byColorBB));
-    // std::memset(this->pieces, NO_PIECE, sizeof(this->pieces));
-
-    std::fill_n(this->pieces, SQUARE_NUM, NO_PIECE);
+    byTypeBB.fill(0);
+    byColorBB.fill(0);
+    pieces.fill(Piece::NO_PIECE);
 }
 
 } // namespace aim::position
