@@ -13,6 +13,28 @@ Currently **paused**. In fact, it’s highly unlikely to ever be “finished”.
 - Experiment with bitboards and UCI implementation  
 - Maybe, someday, play an actual game of chess  
 
+## 🛠 Build instructions
+
+**Using CMake presets (recommended):**
+
+1. Create and configure a build:
+
+    ```bash
+    cmake --preset debug   # or 'release'
+    ```
+
+2. Build the project:
+
+    ```bash
+    cmake --build --preset debug
+    ```
+
+3. Run tests:
+
+    ```bash
+    ctest --preset debug
+    ```
+
 ## 🤷 Notes
 
 Expect **obscure source code** and **unreliable, deprecated comments**.  
